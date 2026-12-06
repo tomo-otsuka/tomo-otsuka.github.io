@@ -9,7 +9,6 @@
     // ──────────────────────────────────────────────
     const themeToggle = document.getElementById('theme-toggle');
     const themeMeta = document.querySelector('meta[name="theme-color"]');
-    let onThemeChangeCallback = null;
 
     function getStoredTheme() {
         try {
@@ -36,9 +35,6 @@
         if (themeToggle) {
             const nextLabel = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
             themeToggle.setAttribute('aria-label', nextLabel);
-        }
-        if (typeof onThemeChangeCallback === 'function') {
-            onThemeChangeCallback();
         }
     }
 
@@ -81,286 +77,17 @@
     });
 
     // ──────────────────────────────────────────────
-    // Time-of-day Greeting
-    // ──────────────────────────────────────────────
-    const greetingEl = document.getElementById('greeting');
-    if (greetingEl) {
-        const hour = new Date().getHours();
-        let greeting = 'Good evening';
-        if (hour >= 5 && hour < 12) {
-            greeting = 'Good morning';
-        } else if (hour >= 12 && hour < 18) {
-            greeting = 'Good afternoon';
-        }
-        greetingEl.textContent = greeting;
-    }
-
-    // ──────────────────────────────────────────────
-    // Magnetic Ink Compass Field (Zero Idle CPU)
-    // ──────────────────────────────────────────────
-    const compassCanvas = document.getElementById('compass-canvas');
-    const compassFrame = document.getElementById('compass-frame');
-
-    if (compassCanvas && compassFrame) {
-        const ctx = compassCanvas.getContext('2d');
-        const GRID = 7;
-        const REST_ANGLE = -Math.PI / 4;
-        const ACCENT_CELLS = new Set(['1,5', '3,3', '5,1']);
-        const needles = [];
-        const ripples = [];
-
-        for (let row = 0; row < GRID; row++) {
-            for (let col = 0; col < GRID; col++) {
-                needles.push({
-                    row,
-                    col,
-                    angle: REST_ANGLE,
-                    targetAngle: REST_ANGLE,
-                    energy: 0,
-                    isAccent: ACCENT_CELLS.has(`${row},${col}`)
-                });
-            }
-        }
-
-        let width = 0;
-        let height = 0;
-        let pointerX = null;
-        let pointerY = null;
-        let rafId = null;
-        let isFieldVisible = true;
-
-        function getPalette() {
-            const isDark = document.documentElement.dataset.theme === 'dark';
-            return isDark
-                ? { ink: '244, 239, 230', accent: '235, 122, 94' }
-                : { ink: '26, 24, 21', accent: '196, 69, 43' };
-        }
-
-        function resizeCompass() {
-            const rect = compassFrame.getBoundingClientRect();
-            const styles = getComputedStyle(compassFrame);
-            const padX = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
-            const padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
-            width = Math.max(180, rect.width - padX);
-            height = Math.max(180, rect.height - padY);
-
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            compassCanvas.width = Math.round(width * dpr);
-            compassCanvas.height = Math.round(height * dpr);
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            drawCompassFrame();
-        }
-
-        function shortestAngleDelta(from, to) {
-            let diff = ((to - from + Math.PI) % (Math.PI * 2)) - Math.PI;
-            if (diff < -Math.PI) diff += Math.PI * 2;
-            return diff;
-        }
-
-        function drawCompassFrame() {
-            if (!ctx || width <= 0 || height <= 0) return;
-            ctx.clearRect(0, 0, width, height);
-
-            const palette = getPalette();
-            const padding = width * 0.1;
-            const spanX = width - padding * 2;
-            const spanY = height - padding * 2;
-            const stepX = spanX / (GRID - 1);
-            const stepY = spanY / (GRID - 1);
-            const needleLen = Math.min(stepX, stepY) * 0.52;
-
-            // Draw gentle expanding ripples
-            for (let i = 0; i < ripples.length; i++) {
-                const r = ripples[i];
-                ctx.beginPath();
-                ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-                ctx.strokeStyle = `rgba(${palette.accent}, ${r.alpha.toFixed(3)})`;
-                ctx.lineWidth = 1.2;
-                ctx.stroke();
-            }
-
-            // Draw needles
-            ctx.lineCap = 'round';
-            for (let i = 0; i < needles.length; i++) {
-                const n = needles[i];
-                const cx = padding + n.col * stepX;
-                const cy = padding + n.row * stepY;
-                const half = needleLen * (0.5 + n.energy * 0.14);
-                const dx = Math.cos(n.angle) * half;
-                const dy = Math.sin(n.angle) * half;
-
-                ctx.beginPath();
-                ctx.moveTo(cx - dx, cy - dy);
-                ctx.lineTo(cx + dx, cy + dy);
-
-                if (n.isAccent) {
-                    const alpha = 0.72 + n.energy * 0.28;
-                    ctx.strokeStyle = `rgba(${palette.accent}, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 2.1;
-                } else {
-                    const alpha = 0.24 + n.energy * 0.56;
-                    ctx.strokeStyle = `rgba(${palette.ink}, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 1.45;
-                }
-                ctx.stroke();
-
-                // Tiny pivot dot
-                ctx.beginPath();
-                ctx.arc(cx, cy, n.isAccent ? 1.8 : 1.15, 0, Math.PI * 2);
-                ctx.fillStyle = n.isAccent
-                    ? `rgba(${palette.accent}, 0.85)`
-                    : `rgba(${palette.ink}, ${(0.18 + n.energy * 0.35).toFixed(3)})`;
-                ctx.fill();
-            }
-        }
-
-        function tickCompass() {
-            rafId = null;
-            if (!isFieldVisible || prefersReducedMotion) return;
-
-            const padding = width * 0.1;
-            const spanX = width - padding * 2;
-            const spanY = height - padding * 2;
-            const stepX = spanX / (GRID - 1);
-            const stepY = spanY / (GRID - 1);
-            const influenceRadius = width * 0.68;
-
-            // Advance ripples
-            for (let i = ripples.length - 1; i >= 0; i--) {
-                const r = ripples[i];
-                r.radius += 5.5;
-                r.alpha *= 0.94;
-                if (r.alpha < 0.02 || r.radius > width * 1.4) {
-                    ripples.splice(i, 1);
-                }
-            }
-
-            let needsAnotherFrame = ripples.length > 0;
-
-            for (let i = 0; i < needles.length; i++) {
-                const n = needles[i];
-                const cx = padding + n.col * stepX;
-                const cy = padding + n.row * stepY;
-
-                let desiredAngle = REST_ANGLE;
-                let desiredEnergy = 0;
-
-                if (pointerX !== null && pointerY !== null) {
-                    const dx = pointerX - cx;
-                    const dy = pointerY - cy;
-                    const dist = Math.hypot(dx, dy);
-                    if (dist < influenceRadius) {
-                        const weight = 1 - dist / influenceRadius;
-                        const pointerAngle = Math.atan2(dy, dx);
-                        desiredAngle = REST_ANGLE + shortestAngleDelta(REST_ANGLE, pointerAngle) * (0.35 + weight * 0.65);
-                        desiredEnergy = Math.max(desiredEnergy, weight);
-                    }
-                }
-
-                // Ripple wave deflection
-                for (let j = 0; j < ripples.length; j++) {
-                    const r = ripples[j];
-                    const distFromCenter = Math.hypot(cx - r.x, cy - r.y);
-                    const bandDist = Math.abs(distFromCenter - r.radius);
-                    if (bandDist < 42) {
-                        const waveStrength = (1 - bandDist / 42) * Math.min(1, r.alpha * 2.2);
-                        desiredAngle += Math.sin(waveStrength * Math.PI) * 0.95;
-                        desiredEnergy = Math.max(desiredEnergy, waveStrength);
-                    }
-                }
-
-                const delta = shortestAngleDelta(n.angle, desiredAngle);
-                n.angle += delta * 0.18;
-                n.energy += (desiredEnergy - n.energy) * 0.18;
-
-                if (Math.abs(delta) > 0.004 || Math.abs(desiredEnergy - n.energy) > 0.005 || n.energy > 0.01) {
-                    needsAnotherFrame = true;
-                } else {
-                    n.angle = desiredAngle;
-                    n.energy = desiredEnergy;
-                }
-            }
-
-            drawCompassFrame();
-
-            if (needsAnotherFrame) {
-                rafId = requestAnimationFrame(tickCompass);
-            }
-        }
-
-        function wakeCompass() {
-            if (prefersReducedMotion || !isFieldVisible || rafId !== null) return;
-            rafId = requestAnimationFrame(tickCompass);
-        }
-
-        if (!prefersReducedMotion) {
-            window.addEventListener(
-                'pointermove',
-                (e) => {
-                    if (!isFieldVisible) return;
-                    const rect = compassCanvas.getBoundingClientRect();
-                    pointerX = e.clientX - rect.left;
-                    pointerY = e.clientY - rect.top;
-                    wakeCompass();
-                },
-                { passive: true }
-            );
-
-            document.addEventListener('pointerleave', () => {
-                pointerX = null;
-                pointerY = null;
-                wakeCompass();
-            });
-
-            compassFrame.addEventListener('click', (e) => {
-                const rect = compassCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                ripples.push({ x, y, radius: 6, alpha: 0.55 });
-                wakeCompass();
-            });
-        }
-
-        if ('IntersectionObserver' in window) {
-            const fieldObserver = new IntersectionObserver(
-                (entries) => {
-                    isFieldVisible = entries[0].isIntersecting;
-                    if (isFieldVisible) {
-                        drawCompassFrame();
-                    }
-                },
-                { threshold: 0 }
-            );
-            fieldObserver.observe(compassFrame);
-        }
-
-        onThemeChangeCallback = () => {
-            drawCompassFrame();
-        };
-
-        window.addEventListener('resize', resizeCompass);
-        resizeCompass();
-    }
-
-    // ──────────────────────────────────────────────
-    // Scroll Progress & Navbar State
+    // Navbar Scrolled State
     // ──────────────────────────────────────────────
     const navbar = document.getElementById('navbar');
-    const scrollProgress = document.getElementById('scroll-progress');
 
     let scrollTicking = false;
     function onScroll() {
         if (scrollTicking) return;
         scrollTicking = true;
         requestAnimationFrame(() => {
-            const y = window.scrollY;
             if (navbar) {
-                navbar.classList.toggle('scrolled', y > 32);
-            }
-            if (scrollProgress) {
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0;
-                scrollProgress.style.width = `${pct}%`;
+                navbar.classList.toggle('scrolled', window.scrollY > 32);
             }
             scrollTicking = false;
         });

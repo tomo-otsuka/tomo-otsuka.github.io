@@ -19,9 +19,6 @@
     --accent-indigo: #4A5899;
     --accent-teal: #2A7276;
 
-    --status-green: #2E7D4F;
-    --status-green-ring: rgba(46, 125, 79, 0.24);
-
     --border: rgba(26, 24, 21, 0.09);
     --border-strong: rgba(26, 24, 21, 0.18);
 
@@ -59,9 +56,6 @@
     --accent-ochre: #DDA059;
     --accent-indigo: #8896D6;
     --accent-teal: #5FB3B8;
-
-    --status-green: #4ADE80;
-    --status-green-ring: rgba(74, 222, 128, 0.24);
 
     --border: rgba(244, 239, 230, 0.09);
     --border-strong: rgba(244, 239, 230, 0.18);
@@ -142,7 +136,7 @@ button:focus-visible {
 }
 
 /* ──────────────────────────────────────────────
-   Ambient Surfaces & Scroll Progress
+   Ambient Surfaces
    ────────────────────────────────────────────── */
 .ambient-glow {
     position: fixed;
@@ -174,18 +168,6 @@ button:focus-visible {
 
 [data-theme="dark"] .grain-overlay {
     opacity: 0.034;
-}
-
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 2px;
-    width: 0%;
-    background: var(--accent);
-    z-index: 10000;
-    pointer-events: none;
-    transition: width 0.08s linear;
 }
 
 /* ──────────────────────────────────────────────
@@ -382,58 +364,26 @@ button:focus-visible {
 }
 
 /* ──────────────────────────────────────────────
-   Hero Section — Editorial Two-Column Monograph
+   Hero Section — Compact Single-Column Editorial
    ────────────────────────────────────────────── */
 .hero {
     position: relative;
-    padding: 8rem 0 4.5rem;
+    padding: 7.25rem 0 3.25rem;
     z-index: 1;
 }
 
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    align-items: center;
-    gap: 3.5rem;
-}
-
-.hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.38rem 0.9rem;
-    border-radius: 999px;
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--ink-secondary);
-    letter-spacing: 0.02em;
-    margin-bottom: 1.75rem;
-}
-
-.status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--status-green);
-    box-shadow: 0 0 0 3px var(--status-green-ring);
-    flex-shrink: 0;
-}
-
-.eyebrow-sep {
-    color: var(--ink-muted);
+.hero-inner {
+    max-width: 1060px;
 }
 
 .hero-title {
     font-family: var(--font-serif);
-    font-size: clamp(3.3rem, 7vw, 5.4rem);
+    font-size: clamp(3rem, 6.5vw, 4.75rem);
     font-weight: 500;
-    line-height: 1.02;
+    line-height: 1.04;
     letter-spacing: -0.03em;
     color: var(--ink);
-    margin-bottom: 1.35rem;
+    margin-bottom: 1.1rem;
 }
 
 .accent-dot {
@@ -441,135 +391,31 @@ button:focus-visible {
 }
 
 .hero-lead {
-    font-size: clamp(1.04rem, 1.5vw, 1.14rem);
+    font-size: clamp(1.06rem, 1.6vw, 1.2rem);
     line-height: 1.7;
     color: var(--ink-secondary);
-    max-width: 54ch;
-    margin-bottom: 2.25rem;
-}
-
-/* Buttons */
-.cta-group {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    flex-wrap: wrap;
-}
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.55rem;
-    padding: 0.82rem 1.65rem;
-    border-radius: 999px;
-    font-family: var(--font-sans);
-    font-size: 0.93rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
-}
-
-.btn-primary {
-    background: var(--ink);
-    color: var(--bg);
-    border: 1px solid var(--ink);
-    box-shadow: var(--shadow-sm);
-}
-
-.btn-primary:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #FAF7F2;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-
-.btn-primary svg {
-    transition: transform var(--transition-fast);
-}
-
-.btn-primary:hover svg {
-    transform: translateY(2px);
-}
-
-.btn-secondary {
-    background: var(--bg-elevated);
-    color: var(--ink);
-    border: 1px solid var(--border-strong);
-}
-
-.btn-secondary:hover {
-    border-color: var(--ink);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
-}
-
-/* Magnetic Ink Compass Field */
-.hero-field-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.compass-frame {
-    width: 100%;
-    max-width: 340px;
-    aspect-ratio: 1 / 1;
-    border-radius: var(--radius-lg);
-    background: var(--bg-elevated);
-    background-image: radial-gradient(circle at 50% 50%, var(--bg-surface) 0%, var(--bg-elevated) 78%);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
-    padding: 0.75rem;
-    cursor: crosshair;
-    position: relative;
-    overflow: hidden;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
-}
-
-.compass-frame:hover {
-    border-color: var(--border-strong);
-}
-
-.compass-canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-.compass-caption {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--ink-muted);
-    letter-spacing: 0.03em;
+    max-width: 58ch;
 }
 
 /* ──────────────────────────────────────────────
-   Sections & Architectural Hairline Rules
+   Sections & Single-Line Headers
    ────────────────────────────────────────────── */
 .section {
     position: relative;
     z-index: 1;
-    padding: 0 0 5rem;
+    padding: 0 0 4.25rem;
 }
 
 .section-divider {
     border-top: 1px solid var(--border);
-    padding-top: 4.25rem;
+    padding-top: 3.5rem;
 }
 
 .section-header {
-    margin-bottom: 2.5rem;
-}
-
-.section-meta {
     display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-bottom: 0.75rem;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
 }
 
 .section-index {
@@ -581,33 +427,19 @@ button:focus-visible {
 }
 
 .section-rule {
-    width: 36px;
+    width: 28px;
     height: 1px;
     background: var(--border-strong);
-}
-
-.section-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-muted);
+    align-self: center;
 }
 
 .section-title {
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-size: clamp(1.75rem, 3.2vw, 2.25rem);
     font-weight: 500;
     letter-spacing: -0.025em;
     line-height: 1.15;
     color: var(--ink);
-}
-
-.section-subtitle {
-    margin-top: 0.55rem;
-    font-size: 1.02rem;
-    color: var(--ink-secondary);
-    max-width: 52ch;
 }
 
 /* ──────────────────────────────────────────────
@@ -701,14 +533,14 @@ button:focus-visible {
 /* Artboard Header */
 .project-visual {
     position: relative;
-    height: 172px;
+    height: 164px;
     background: var(--bg-surface);
     background-image: linear-gradient(135deg, var(--card-tint), transparent 75%);
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2.5rem 1.25rem 0.9rem;
+    padding: 2rem 1.25rem 1rem;
     color: var(--ink);
     overflow: hidden;
     z-index: 1;
@@ -720,10 +552,10 @@ button:focus-visible {
     height: auto;
 }
 
-.project-chip,
 .project-domain {
     position: absolute;
     top: 0.78rem;
+    right: 0.85rem;
     font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--ink-muted);
@@ -732,14 +564,6 @@ button:focus-visible {
     padding: 0.16rem 0.55rem;
     border-radius: 999px;
     line-height: 1.4;
-}
-
-.project-chip {
-    left: 0.85rem;
-}
-
-.project-domain {
-    right: 0.85rem;
 }
 
 /* SVG Hover Animations */
@@ -888,61 +712,33 @@ button:focus-visible {
 }
 
 /* ──────────────────────────────────────────────
-   Craft & Toolkit Section
+   About & Stack Section
    ────────────────────────────────────────────── */
-.craft-grid {
+.about-grid {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.05fr 0.95fr;
     gap: 2.5rem;
     align-items: start;
 }
 
-.principles-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-}
-
-.principle-item {
-    display: flex;
-    gap: 1.25rem;
-    padding: 1.45rem 0;
-    border-top: 1px solid var(--border);
-}
-
-.principle-item:last-child {
-    border-bottom: 1px solid var(--border);
-}
-
-.principle-num {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: var(--accent);
-    padding-top: 0.25rem;
-    flex-shrink: 0;
-}
-
-.principle-body h3 {
-    font-family: var(--font-serif);
-    font-size: 1.35rem;
-    font-weight: 500;
-    letter-spacing: -0.015em;
+.about-lead {
+    font-size: 1.08rem;
+    line-height: 1.7;
     color: var(--ink);
-    margin-bottom: 0.35rem;
 }
 
-.principle-body p {
+.about-copy p + p {
+    margin-top: 1.05rem;
+    font-size: 0.98rem;
+    line-height: 1.7;
     color: var(--ink-secondary);
-    font-size: 0.96rem;
-    line-height: 1.68;
 }
 
 .toolkit-card {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
-    padding: 1.85rem 2rem;
+    padding: 1.75rem 2rem;
     box-shadow: var(--shadow-sm);
 }
 
@@ -953,7 +749,7 @@ button:focus-visible {
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--ink-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
 }
 
 .toolkit-ledger {
@@ -965,7 +761,7 @@ button:focus-visible {
     display: grid;
     grid-template-columns: 120px 1fr;
     gap: 1rem;
-    padding: 0.95rem 0;
+    padding: 0.9rem 0;
     border-top: 1px solid var(--border);
     align-items: baseline;
 }
@@ -1007,14 +803,8 @@ button:focus-visible {
     align-items: center;
 }
 
-.elsewhere-heading {
-    font-family: var(--font-serif);
-    font-size: clamp(1.75rem, 3.2vw, 2.2rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.18;
-    color: var(--ink);
-    margin-bottom: 0.45rem;
+.elsewhere-copy .section-header {
+    margin-bottom: 0.5rem;
 }
 
 .elsewhere-copy p {
@@ -1093,13 +883,13 @@ button:focus-visible {
 }
 
 /* ──────────────────────────────────────────────
-   Footer / Colophon
+   Footer
    ────────────────────────────────────────────── */
 .footer {
     position: relative;
     z-index: 1;
     border-top: 1px solid var(--border);
-    padding: 2.25rem 0;
+    padding: 2rem 0;
 }
 
 .footer-inner {
@@ -1167,13 +957,11 @@ button:focus-visible {
    ────────────────────────────────────────────── */
 .hero-enter {
     opacity: 0;
-    transform: translateY(16px);
-    animation: heroEnter 0.7s var(--ease-out) forwards;
+    transform: translateY(14px);
+    animation: heroEnter 0.65s var(--ease-out) forwards;
 }
 
 .hero-enter.delay-1 { animation-delay: 0.08s; }
-.hero-enter.delay-2 { animation-delay: 0.16s; }
-.hero-enter.delay-3 { animation-delay: 0.24s; }
 
 @keyframes heroEnter {
     to {
@@ -1184,8 +972,8 @@ button:focus-visible {
 
 .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
 }
 
 .reveal.visible {
@@ -1193,29 +981,16 @@ button:focus-visible {
     transform: translateY(0);
 }
 
-.reveal.delay-1 { transition-delay: 0.06s; }
-.reveal.delay-2 { transition-delay: 0.12s; }
-.reveal.delay-3 { transition-delay: 0.18s; }
-.reveal.delay-4 { transition-delay: 0.24s; }
+.reveal.delay-1 { transition-delay: 0.05s; }
+.reveal.delay-2 { transition-delay: 0.1s; }
+.reveal.delay-3 { transition-delay: 0.15s; }
+.reveal.delay-4 { transition-delay: 0.2s; }
 
 /* ──────────────────────────────────────────────
    Responsive Breakpoints
    ────────────────────────────────────────────── */
 @media (max-width: 860px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .hero-field-wrap {
-        align-items: flex-start;
-    }
-
-    .compass-frame {
-        max-width: 300px;
-    }
-
-    .craft-grid,
+    .about-grid,
     .elsewhere-row {
         grid-template-columns: 1fr;
         gap: 1.75rem;
@@ -1261,15 +1036,15 @@ button:focus-visible {
     }
 
     .hero {
-        padding: 6.5rem 0 3.5rem;
+        padding: 6rem 0 2.5rem;
     }
 
     .section {
-        padding: 0 0 3.75rem;
+        padding: 0 0 3.5rem;
     }
 
     .section-divider {
-        padding-top: 3.25rem;
+        padding-top: 2.75rem;
     }
 
     .project-grid {
@@ -1279,11 +1054,6 @@ button:focus-visible {
     .footer-inner {
         flex-direction: column;
         text-align: center;
-    }
-
-    .footer-meta {
-        flex-direction: column;
-        gap: 0.3rem;
     }
 
     .footer-dot,
@@ -1300,16 +1070,7 @@ button:focus-visible {
 
 @media (max-width: 480px) {
     .hero-title {
-        font-size: 3rem;
-    }
-
-    .cta-group {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .compass-frame {
-        max-width: 100%;
+        font-size: 2.75rem;
     }
 
     .ledger-row {
@@ -1318,17 +1079,11 @@ button:focus-visible {
     }
 
     .toolkit-card {
-        padding: 1.6rem;
+        padding: 1.5rem;
     }
 
     .card-body {
         padding: 1.35rem 1.4rem 1.5rem;
-    }
-}
-
-@media (hover: none), (pointer: coarse) {
-    .compass-caption {
-        display: none;
     }
 }
 
@@ -1352,9 +1107,5 @@ button:focus-visible {
     .reveal {
         opacity: 1;
         transform: none;
-    }
-
-    .compass-caption {
-        display: none;
     }
 }

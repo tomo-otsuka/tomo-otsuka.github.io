@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tomo Otsuka — Developer &amp; Creator</title>
     <meta name="description"
-        content="Personal site of Tomo Otsuka — thoughtful software, encrypted spaces, cooperative games, and culinary craft.">
+        content="Personal site of Tomo Otsuka — software engineer building small, thoughtful products.">
     <meta name="theme-color" content="#FAF7F2">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,6 @@
     <!-- Ambient Surfaces -->
     <div class="ambient-glow" aria-hidden="true"></div>
     <div class="grain-overlay" aria-hidden="true"></div>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
     <!-- Navigation -->
     <nav class="navbar" id="navbar" aria-label="Primary">
@@ -56,7 +55,7 @@
 
             <ul class="nav-links" id="nav-links">
                 <li><a href="#work" data-section="work">Work</a></li>
-                <li><a href="#craft" data-section="craft">Craft</a></li>
+                <li><a href="#about" data-section="about">About</a></li>
                 <li><a href="#elsewhere" data-section="elsewhere">Elsewhere</a></li>
             </ul>
 
@@ -93,42 +92,14 @@
 
     <!-- Hero Section -->
     <header class="hero" id="hero">
-        <div class="container hero-grid">
-            <div class="hero-copy">
-                <div class="hero-eyebrow hero-enter">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span id="greeting">Hello</span>
-                    <span class="eyebrow-sep" aria-hidden="true">&middot;</span>
-                    <span>Tomo Otsuka</span>
-                </div>
-
-                <h1 class="hero-title hero-enter delay-1">
-                    I&rsquo;m Tomo<span class="accent-dot">.</span>
-                </h1>
-
-                <p class="hero-lead hero-enter delay-2">
-                    I design and engineer quiet, human-scale software &mdash; from end-to-end encrypted spaces for close
-                    friends to cooperative word games, tax scenario tools, and deeply savory allium-free recipes.
-                </p>
-
-                <div class="cta-group hero-enter delay-3">
-                    <a href="#work" class="btn btn-primary">
-                        <span>Selected Work</span>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                            <polyline points="19 12 12 19 5 12"></polyline>
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <div class="hero-field-wrap hero-enter delay-2">
-                <div class="compass-frame" id="compass-frame">
-                    <canvas id="compass-canvas" class="compass-canvas" aria-hidden="true"></canvas>
-                </div>
-                <p class="compass-caption" aria-hidden="true">Move or click &middot; interactive field</p>
-            </div>
+        <div class="container hero-inner">
+            <h1 class="hero-title hero-enter">
+                I&rsquo;m Tomo<span class="accent-dot">.</span>
+            </h1>
+            <p class="hero-lead hero-enter delay-1">
+                Software engineer building small, thoughtful products &mdash; from encrypted social spaces and
+                cooperative word games to tax projection tools and allium-free recipes.
+            </p>
         </div>
     </header>
 
@@ -137,20 +108,15 @@
         <section id="work" class="section">
             <div class="container section-divider">
                 <header class="section-header reveal">
-                    <div class="section-meta">
-                        <span class="section-index">01</span>
-                        <span class="section-rule" aria-hidden="true"></span>
-                        <span class="section-kicker">Selected Work</span>
-                    </div>
-                    <h2 class="section-title">Things I&rsquo;ve built</h2>
-                    <p class="section-subtitle">A small collection of tools, platforms, and games built with care.</p>
+                    <span class="section-index">01</span>
+                    <span class="section-rule" aria-hidden="true"></span>
+                    <h2 class="section-title">Selected Work</h2>
                 </header>
 
                 <div class="project-grid">
                     <!-- Project 1: Brass Tax -->
                     <article class="project-card reveal delay-1" data-project="brass-tax">
                         <div class="project-visual" aria-hidden="true">
-                            <span class="project-chip">Scenario A / B</span>
                             <span class="project-domain">brasstax</span>
                             <svg class="project-svg svg-brass-tax" viewBox="0 0 320 112" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -209,7 +175,6 @@
                     <!-- Project 2: Hamura -->
                     <article class="project-card reveal delay-2" data-project="hamura">
                         <div class="project-visual" aria-hidden="true">
-                            <span class="project-chip">E2E &middot; 0 ads</span>
                             <span class="project-domain">hamura.app</span>
                             <svg class="project-svg svg-hamura" viewBox="0 0 320 112" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -260,7 +225,6 @@
                     <!-- Project 3: Guildle -->
                     <article class="project-card reveal delay-3" data-project="guildle">
                         <div class="project-visual" aria-hidden="true">
-                            <span class="project-chip">Daily &middot; Co-op</span>
                             <span class="project-domain">guildle.com</span>
                             <svg class="project-svg svg-guildle" viewBox="0 0 320 112" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -328,7 +292,6 @@
                     <!-- Project 4: Nonion Recipes -->
                     <article class="project-card reveal delay-4" data-project="nonion">
                         <div class="project-visual" aria-hidden="true">
-                            <span class="project-chip">fennel &middot; miso &middot; dashi</span>
                             <span class="project-domain">nonion-recipes</span>
                             <svg class="project-svg svg-nonion" viewBox="0 0 320 112" fill="none"
                                 xmlns="http://www.w3.org/2000/svg">
@@ -379,48 +342,26 @@
             </div>
         </section>
 
-        <!-- Craft & Toolkit Section -->
-        <section id="craft" class="section">
+        <!-- About Section -->
+        <section id="about" class="section">
             <div class="container section-divider">
                 <header class="section-header reveal">
-                    <div class="section-meta">
-                        <span class="section-index">02</span>
-                        <span class="section-rule" aria-hidden="true"></span>
-                        <span class="section-kicker">Craft &amp; Toolkit</span>
-                    </div>
-                    <h2 class="section-title">How I like to build</h2>
+                    <span class="section-index">02</span>
+                    <span class="section-rule" aria-hidden="true"></span>
+                    <h2 class="section-title">About</h2>
                 </header>
 
-                <div class="craft-grid">
-                    <ol class="principles-list reveal">
-                        <li class="principle-item">
-                            <span class="principle-num" aria-hidden="true">01</span>
-                            <div class="principle-body">
-                                <h3>Clarity over clutter</h3>
-                                <p>Software should make complex decisions feel calm and legible, never noisy or
-                                    overwhelming.</p>
-                            </div>
-                        </li>
-                        <li class="principle-item">
-                            <span class="principle-num" aria-hidden="true">02</span>
-                            <div class="principle-body">
-                                <h3>Human-scale spaces</h3>
-                                <p>I care about private, ad-free, and cooperative experiences that respect attention and
-                                    bring people closer.</p>
-                            </div>
-                        </li>
-                        <li class="principle-item">
-                            <span class="principle-num" aria-hidden="true">03</span>
-                            <div class="principle-body">
-                                <h3>Thoughtful details</h3>
-                                <p>Whether architecting real-time backends or testing an allium-free broth, sweating the
-                                    craft shows.</p>
-                            </div>
-                        </li>
-                    </ol>
+                <div class="about-grid">
+                    <div class="about-copy reveal">
+                        <p class="about-lead">I focus on full-stack web software that feels clear and unhurried &mdash;
+                            turning complex logic into approachable interfaces and building real-time systems that stay
+                            out of the way.</p>
+                        <p>Most of my side projects start from everyday annoyances: opaque tax math, noisy social feeds,
+                            wanting a word game to play with friends, or cooking flavorful food without alliums.</p>
+                    </div>
 
                     <div class="toolkit-card reveal delay-1">
-                        <h3 class="toolkit-heading">Technology Ledger</h3>
+                        <h3 class="toolkit-heading">Stack</h3>
                         <dl class="toolkit-ledger">
                             <div class="ledger-row">
                                 <dt>Frontend</dt>
@@ -461,13 +402,12 @@
             <div class="container section-divider">
                 <div class="elsewhere-row reveal">
                     <div class="elsewhere-copy">
-                        <div class="section-meta">
+                        <header class="section-header">
                             <span class="section-index">03</span>
                             <span class="section-rule" aria-hidden="true"></span>
-                            <span class="section-kicker">Elsewhere</span>
-                        </div>
-                        <h2 class="elsewhere-heading">Elsewhere</h2>
-                        <p>Code and experiments on GitHub; background on LinkedIn.</p>
+                            <h2 class="section-title">Elsewhere</h2>
+                        </header>
+                        <p>Code on GitHub; background on LinkedIn.</p>
                     </div>
 
                     <div class="social-links">
@@ -524,8 +464,6 @@
             </a>
 
             <div class="footer-meta">
-                <span>Hand-built in plain HTML, CSS &amp; JS &mdash; zero frameworks, zero trackers.</span>
-                <span class="footer-dot" aria-hidden="true">&middot;</span>
                 <span>&copy; 2026 Tomo Otsuka</span>
                 <span class="kbd-hint"><span class="footer-dot" aria-hidden="true">&middot;</span> Press <kbd>T</kbd> for
                     theme</span>

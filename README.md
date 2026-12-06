@@ -16,7 +16,7 @@ This is a pure static site with **no build step**. The source files are served d
 |---|---|
 | `index.html` | Editorial monograph structure, project artboards, and craft ledger |
 | `style.css` | Warm rice-paper & Sumi obsidian theme tokens, layout, and animations |
-| `script.js` | Magnetic ink compass field, theme toggle (`T`), tagline cycler, scrollspy, and accessible nav |
+| `script.js` | Magnetic ink compass field, theme toggle (`T`), scrollspy, and accessible nav |
 | `favicon.svg` | `<T/>` monogram icon |
 
 ## Deployment

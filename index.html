@@ -97,8 +97,8 @@
                 I&rsquo;m Tomo<span class="accent-dot">.</span>
             </h1>
             <p class="hero-lead hero-enter delay-1">
-                Software engineer building small, thoughtful products &mdash; from encrypted social spaces and
-                cooperative word games to tax projection tools and allium-free recipes.
+                Software engineer building small, thoughtful products &mdash; from pottery journals and encrypted social
+                spaces to cooperative word games, tax projection tools, and allium-free recipes.
             </p>
         </div>
     </header>
@@ -114,7 +114,65 @@
                 </header>
 
                 <div class="project-grid">
-                    <!-- Project 1: Brass Tax -->
+                    <!-- Project 1: Clay Journal -->
+                    <article class="project-card project-card--featured reveal" data-project="clay-journal">
+                        <div class="project-visual" aria-hidden="true">
+                            <span class="project-domain">clay-journal.com</span>
+                            <svg class="project-svg svg-clay-journal" viewBox="0 0 320 132" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g class="vessel">
+                                    <ellipse cx="160" cy="24" rx="28" ry="6" fill="var(--card-accent)"
+                                        fill-opacity="0.16" stroke="var(--card-accent)" stroke-width="1.6" />
+                                    <path
+                                        d="M132 24 C132 36, 120 46, 122 62 C124 76, 136 86, 144 88 H176 C184 86, 196 76, 198 62 C200 46, 188 36, 188 24"
+                                        fill="var(--card-accent)" fill-opacity="0.14" stroke="var(--card-accent)"
+                                        stroke-width="1.6" stroke-linejoin="round" />
+                                    <path d="M126 52 C144 57, 176 57, 194 52" stroke="var(--card-accent)"
+                                        stroke-opacity="0.45" stroke-width="1.2" stroke-linecap="round" />
+                                    <path d="M128 66 C146 71, 174 71, 192 66" stroke="var(--card-accent)"
+                                        stroke-opacity="0.35" stroke-width="1.2" stroke-linecap="round" />
+                                    <path d="M142 88 V92 H178 V88" stroke="var(--card-accent)" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </g>
+                                <line x1="100" y1="112" x2="220" y2="112" stroke="currentColor" stroke-opacity="0.18"
+                                    stroke-width="1.2" />
+                                <line x1="100" y1="112" x2="180" y2="112" stroke="var(--card-accent)"
+                                    stroke-opacity="0.65" stroke-width="1.5" />
+                                <circle cx="100" cy="112" r="4" fill="var(--card-accent)" />
+                                <circle cx="140" cy="112" r="4" fill="var(--card-accent)" />
+                                <circle cx="180" cy="112" r="4" fill="var(--card-accent)" />
+                                <circle class="stage-active" cx="220" cy="112" r="6" fill="var(--bg-elevated)"
+                                    stroke="var(--card-accent)" stroke-width="1.6" />
+                                <circle class="stage-active" cx="220" cy="112" r="2.4" fill="var(--card-accent)" />
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span class="project-category">Studio Companion</span>
+                                <span class="card-arrow" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                                        <polyline points="7 7 17 7 17 17"></polyline>
+                                    </svg>
+                                </span>
+                            </div>
+                            <h3>
+                                <a href="https://clay-journal.com" target="_blank" rel="noopener noreferrer"
+                                    class="project-link">Clay Journal</a>
+                            </h3>
+                            <p>A studio companion for hobbyist potters. Track pieces from wet clay to finished glaze,
+                                log firing schedules and recipes, and export your full history anytime.</p>
+                            <div class="tags">
+                                <span class="tag">React Native</span>
+                                <span class="tag">Expo</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">Supabase</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Brass Tax -->
                     <article class="project-card reveal delay-1" data-project="brass-tax">
                         <div class="project-visual" aria-hidden="true">
                             <span class="project-domain">brasstax</span>
@@ -356,24 +414,27 @@
                         <p class="about-lead">I focus on full-stack web software that feels clear and unhurried &mdash;
                             turning complex logic into approachable interfaces and building real-time systems that stay
                             out of the way.</p>
-                        <p>Most of my side projects start from everyday annoyances: opaque tax math, noisy social feeds,
-                            wanting a word game to play with friends, or cooking flavorful food without alliums.</p>
+                        <p>Most of my side projects start from everyday needs: tracking pottery pieces from wet clay to
+                            kiln, opaque tax math, noisy social feeds, wanting a word game to play with friends, or
+                            cooking flavorful food without alliums.</p>
                     </div>
 
                     <div class="toolkit-card reveal delay-1">
                         <h3 class="toolkit-heading">Stack</h3>
                         <dl class="toolkit-ledger">
                             <div class="ledger-row">
-                                <dt>Frontend</dt>
+                                <dt>Frontend &amp; Mobile</dt>
                                 <dd>
-                                    <span class="ledger-stack">React &middot; TypeScript &middot; Next.js</span>
-                                    <span class="ledger-note">Fluid, type-safe interfaces</span>
+                                    <span class="ledger-stack">React &middot; React Native &middot; Expo &middot;
+                                        TypeScript &middot; Next.js</span>
+                                    <span class="ledger-note">Fluid, type-safe web and native apps</span>
                                 </dd>
                             </div>
                             <div class="ledger-row">
                                 <dt>Backend</dt>
                                 <dd>
-                                    <span class="ledger-stack">Elixir &middot; Phoenix &middot; Node.js</span>
+                                    <span class="ledger-stack">Elixir &middot; Phoenix &middot; Supabase &middot;
+                                        Node.js</span>
                                     <span class="ledger-note">Resilient, concurrent systems</span>
                                 </dd>
                             </div>

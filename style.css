@@ -1189,3 +1189,101 @@ button:focus-visible {
         transform: none;
     }
 }
+
+/* ──────────────────────────────────────────────
+   Legal / Notice Page & Footer Link
+   ────────────────────────────────────────────── */
+.footer-link {
+    color: var(--ink-muted);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--transition-fast);
+}
+
+.footer-link:hover {
+    color: var(--accent);
+}
+
+.legal-main {
+    padding-top: 7.5rem;
+    padding-bottom: 5rem;
+    max-width: 780px;
+}
+
+.legal-back {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    text-decoration: none;
+    margin-bottom: 1.5rem;
+    transition: color var(--transition-fast);
+}
+
+.legal-back:hover {
+    color: var(--accent);
+}
+
+.legal-header {
+    margin-bottom: 2rem;
+}
+
+.legal-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+}
+
+.legal-updated {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.legal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.legal-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.legal-card h2 {
+    font-family: var(--font-serif);
+    font-size: 1.28rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.65rem;
+}
+
+.legal-card p {
+    color: var(--ink-secondary);
+    line-height: 1.7;
+    margin-bottom: 0.75rem;
+    font-size: 0.96rem;
+}
+
+.legal-card p:last-child {
+    margin-bottom: 0;
+}
+
+.legal-card a {
+    color: var(--accent);
+}
+
+.legal-code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    background: var(--bg-surface);
+    padding: 0.12rem 0.38rem;
+    border-radius: 5px;
+}

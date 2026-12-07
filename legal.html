@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy &amp; Notice — Tomo Otsuka</title>
+    <meta name="description" content="Privacy notice, disclaimer, and licensing information for tomo-otsuka.github.io.">
+    <meta name="theme-color" content="#FAF7F2">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function () {
+            var theme = 'light';
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'dark' || stored === 'light') {
+                    theme = stored;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            } catch (e) {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            }
+            document.documentElement.dataset.theme = theme;
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) {
+                meta.setAttribute('content', theme === 'dark' ? '#121110' : '#FAF7F2');
+            }
+        })();
+    </script>
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div class="ambient-glow" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <nav class="navbar scrolled" id="navbar" aria-label="Primary">
+        <div class="nav-inner">
+            <a href="index.html" class="logo" aria-label="Tomo Otsuka — Home">
+                <span class="logo-bracket">&lt;</span>T<span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html#work">Work</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#elsewhere">Elsewhere</a></li>
+            </ul>
+
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme (T)">
+                <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <main id="main-content" class="container legal-main">
+        <a href="index.html" class="legal-back">&larr; Back to Portfolio</a>
+
+        <header class="legal-header">
+            <h1 class="legal-title">Privacy &amp; Site Notice</h1>
+            <p class="legal-updated">Effective &amp; Last Updated: December 2026</p>
+        </header>
+
+        <div class="legal-grid">
+            <section class="legal-card">
+                <h2>1. Privacy &amp; Local Storage</h2>
+                <p>This personal portfolio website is a pure static site hosted on GitHub Pages. <strong>It does not set cookies, collect personal data, or run analytics or advertising trackers.</strong> Accordingly, no cookie consent banner is required.</p>
+                <p>The site uses browser <code class="legal-code">localStorage</code> solely to remember your light/dark theme preference (<code class="legal-code">theme</code>). GitHub Pages may log standard HTTP request metadata under GitHub&apos;s Privacy Statement, and web fonts are loaded from Google Fonts.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2>2. Personal Views &amp; External Projects</h2>
+                <p>All views, descriptions, and projects presented on this site are strictly my own and do not represent the views, policies, or endorsements of any past or present employer.</p>
+                <p>Links to external applications and websites (such as Clay Journal, Hamura, Guildle, RankAndFile, BrassTax, Nonion Recipes, and Shelter in Motion) lead to separate sites governed by their own terms of use and privacy policies.</p>
+            </section>
+
+            <section class="legal-card">
+                <h2>3. Copyright, Warranties &amp; Governing Law</h2>
+                <p>Personal bio copy and original artwork/writing are &copy; 2026 Tomo Otsuka. Underlying site source code is available under the MIT License.</p>
+                <p>This site is provided <strong>&ldquo;AS IS&rdquo;</strong> without warranties of any kind. Governed by the laws of the State of California, United States. Inquiries may be sent via <a href="https://github.com/tomo-otsuka" target="_blank" rel="noopener noreferrer">github.com/tomo-otsuka</a>.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="footer-logo" aria-label="Back to portfolio">
+                <span class="logo-bracket">&lt;</span>T<span class="logo-bracket">/&gt;</span>
+            </a>
+
+            <div class="footer-meta">
+                <span>&copy; 2026 Tomo Otsuka</span>
+                <span class="footer-dot" aria-hidden="true">&middot;</span>
+                <a href="legal.html" class="footer-link">Privacy &amp; Notice</a>
+                <span class="kbd-hint"><span class="footer-dot" aria-hidden="true">&middot;</span> Press <kbd>T</kbd> for theme</span>
+            </div>
+
+            <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
